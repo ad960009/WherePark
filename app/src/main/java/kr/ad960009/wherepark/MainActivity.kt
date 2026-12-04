@@ -52,8 +52,8 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
+            // 서비스는 ParkingReceiver가 차량 연결 해제 때 띄우므로 여기서 미리 띄우지 않습니다.
             Toast.makeText(this, "모든 권한이 승인되었습니다.", Toast.LENGTH_SHORT).show()
-            startBackgroundService()
         } else {
             Toast.makeText(this, "백그라운드 위치 권한이 거부되어 야외 주차 기록이 제한될 수 있습니다.", Toast.LENGTH_LONG).show()
         }
@@ -389,16 +389,6 @@ class MainActivity : AppCompatActivity() {
         }
         updateMyCarUI(name)
         Toast.makeText(this, "내 차[$name]가 등록되었습니다.", Toast.LENGTH_SHORT).show()
-    }
-
-    private fun startBackgroundService() {
-        val prefs = getSharedPreferences(Constants.PREFS_NAME, MODE_PRIVATE)
-        val myCarAddress = prefs.getString(Constants.KEY_MY_CAR_ADDRESS, null)
-
-        if (myCarAddress != null) {
-            val intent = Intent(this, ParkingService::class.java)
-            startForegroundService(intent)
-        }
     }
 
     private fun loadMyCarData() {
